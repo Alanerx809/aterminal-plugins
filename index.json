@@ -1,0 +1,20 @@
+{
+  "plugins": [
+    {
+      "name": "visual-build",
+      "version": "1.0.0",
+      "author": "Alanerx809",
+      "description": "Interaktywne okienko do kompilacji C++ pod skrotem Ctrl+B",
+      "file": "plugins/visual_build.cpp",
+      "preinstalled": true
+    },
+    {
+      "name": "hacker-theme",
+      "version": "1.0.0",
+      "author": "ThePluginsGod",
+      "description": "Neonowy motyw promptu i szybki skrot .. dla cd ..",
+      "file": "plugins/hacker_theme.cpp",
+      "preinstalled": false
+    }
+  ]
+}
