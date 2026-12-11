@@ -9,11 +9,19 @@
       "preinstalled": true
     },
     {
-      "name": "hacker-theme",
+      "name": "disco-plugin",
       "version": "1.0.0",
       "author": "ThePluginsGod",
-      "description": "Neonowy motyw promptu i szybki skrot .. dla cd ..",
-      "file": "plugins/hacker_theme.cpp",
+      "description": "Motyw disco",
+      "file": "plugins/disco.cpp",
+      "preinstalled": false
+    },
+    {
+      "name": "tictactoe",
+      "version": "1.0.0",
+      "author": "GamingowePluginy",
+      "description": "Plugin pozwalajacy na zagranie w TIC TAC TOE",
+      "file": "plugins/tictactoe.cpp",
       "preinstalled": false
     }
   ]
