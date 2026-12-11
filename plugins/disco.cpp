@@ -5,7 +5,7 @@
 #include <thread>
 #include <chrono>
 
-static bool disco_enabled = true; 
+static bool disco_enabled = true;
 static size_t color_index = 0;
 
 // Paleta neonowych kolorów ANSI + kolorowe symbole promptu
@@ -61,7 +61,7 @@ extern "C" void on_configure(TerminalContext* ctx) {
     }
 
     disco_enabled = enable;
-    ctx->save_config("disco", "enabled", disco_enabled ? "1" : "0");
+    ctx->save_config("disco-plugin", "enabled", disco_enabled ? "1" : "0");
     apply_next_disco_prompt(ctx);
 
     if (party && disco_enabled) {
@@ -70,20 +70,21 @@ extern "C" void on_configure(TerminalContext* ctx) {
 }
 
 extern "C" void on_plugin_load(TerminalContext* ctx) {
-    disco_enabled = (ctx->load_config("disco", "enabled", "1") == "1");
+    disco_enabled = (ctx->load_config("disco-plugin", "enabled", "1") == "1");
     apply_next_disco_prompt(ctx);
 
-    // Przy każdej komendzie zmienia kolor promptu na kolejny z palety
-    ctx->on_before_command([ctx](std::string& input) {
+    // Poprawiona sygnatura: const std::string& -> std::string
+    ctx->on_before_command([ctx](const std::string& input) -> std::string {
         if (disco_enabled) {
             apply_next_disco_prompt(ctx);
         }
+        return input;
     });
 
     // Skrót Ctrl+D przełącza tryb Disco w locie
     ctx->register_shortcut("Ctrl+D", [ctx]() {
         disco_enabled = !disco_enabled;
-        ctx->save_config("disco", "enabled", disco_enabled ? "1" : "0");
+        ctx->save_config("disco-plugin", "enabled", disco_enabled ? "1" : "0");
         apply_next_disco_prompt(ctx);
         std::cout << "\n[Disco] Tryb " << (disco_enabled ? "WLACZONY" : "WYLACZONY") << "\n";
     });
@@ -97,7 +98,7 @@ extern "C" void on_plugin_load(TerminalContext* ctx) {
                 disco_enabled = false;
             } else if (args[0] == "--party") {
                 disco_enabled = true;
-                ctx->save_config("disco", "enabled", "1");
+                ctx->save_config("disco-plugin", "enabled", "1");
                 play_party_animation(ctx);
                 return;
             }
@@ -105,7 +106,7 @@ extern "C" void on_plugin_load(TerminalContext* ctx) {
             disco_enabled = !disco_enabled;
         }
 
-        ctx->save_config("disco", "enabled", disco_enabled ? "1" : "0");
+        ctx->save_config("disco-plugin", "enabled", disco_enabled ? "1" : "0");
         apply_next_disco_prompt(ctx);
         std::cout << "[Disco] Motyw " << (disco_enabled ? "\033[1;35mWLACZONY\033[0m" : "WYLACZONY") << ".\n";
     }, true);
